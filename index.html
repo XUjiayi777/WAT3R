@@ -147,7 +147,7 @@
     <div class="hero-body">
       <img src="./static/images/teaser.png"
         class="full-width-image"
-        alt="Overview."/>
+        alt="Overview." loading="lazy"/>
       <h2 class="subtitle has-text-centered">
         <span class="dmethod">WAT3R</span> is a feed-forward framework for reconstructing 3D scenes directly from underwater images, integrating a lightweight neural adaptation module to account for underwater degradation effects and outputting pixel-aligned 3D point maps and camera poses in a single forward pass.
       </h2>
@@ -202,17 +202,17 @@
       </div>
       <div class="tabs-content">
         <div>
-          <video width="100%" loop playsinline controls autoplay muted>
+          <video width="100%" loop playsinline controls autoplay muted preload="none">
             <source src="./static/videos/reconstruction/coral.mp4" type="video/mp4" />
           </video>
         </div>
         <div>
-          <video width="100%" loop playsinline controls autoplay muted>
+          <video width="100%" loop playsinline controls autoplay muted preload="none">
             <source src="./static/videos/reconstruction/shipwrecks.mp4" type="video/mp4" />
           </video>
         </div>
                <div>
-          <video width="100%" loop playsinline controls autoplay muted>
+          <video width="100%" loop playsinline controls autoplay muted preload="none">
             <source src="./static/videos/reconstruction/seabed.mp4" type="video/mp4" />
           </video>
         </div>
@@ -234,6 +234,7 @@
           <li><a>Coral</a></li>
           <li><a>Seabed</a></li>
           <li><a>Turtle</a></li>
+          <li><a>Seaweed</a></li>
           <li><a>Fish</a></li>
           <li><a>Rock</a></li>
         </ul>
@@ -257,6 +258,13 @@
           <div class="video-comparison" data-label="Original" data-label2="WAT3R Restored">
             <video class="video" width=100% loop playsinline muted
               src="./static/videos/restoration/turtle.mp4"></video>
+            <canvas></canvas>
+          </div>
+        </div>
+        <div>
+          <div class="video-comparison" data-label="Original" data-label2="WAT3R Restored">
+            <video class="video" width=100% loop playsinline muted
+              src="./static/videos/restoration/seaweed.mp4"></video>
             <canvas></canvas>
           </div>
         </div>
