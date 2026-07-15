@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="Website for paper WAT3R: Feedforward Underwater 3D Reconstruction.">
+  <meta name="keywords" content="WAT3R">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WAT3R: Feedforward Underwater 3D Reconstruction</title>
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GZKT4KP7DC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-B5QYBSWG1E');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/icon.svg">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+  <script src="./static/js/video_comparison.js" defer></script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">WAT3R: Feedforward Underwater 3D Reconstruction</h1>
+                    <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://github.com/XUjiayi777">Jiayi Xu</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=cRpteW4AAAAJ&hl=zh-CN">Jiahao Lu</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://zhengziqiang.github.io/">Ziqiang Zheng</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              Yihao Tan<sup>2</sup>,
+            </span>
+            <span class="author-block">
+              Yaolong Zhu<sup>3</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://liuyuan-pal.github.io/">Yuan Liu</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=16iMMwwAAAAJ&hl=en">Sai-Kit Yeung</a><sup>1</sup>
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>The Hong Kong University of Science and Technology</span>,
+            <span class="author-block"><sup>2</sup>The Chinese University of Hong Kong</span>,
+            <span class="author-block"><sup>3</sup>Peking University</span>
+          </div>
+
+          <!-- <h1 class="is-size-4 conference"><strong>ICRA 2025</strong></h1> -->
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <!-- <span class="link-block">
+                <a href="./static/pdf/blah.pdf"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span> -->
+              <span class="link-block">
+                <a href=""
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <!-- Video Link. -->
+              <!-- <span class="link-block">
+                <a href=""
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-youtube"></i>
+                  </span>
+                  <span>Video</span>
+                </a>
+              </span> -->
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a href=""
+                   class="external-link button is-normal is-rounded is-light" style="color:#aaa;border-color:#ddd;cursor:default;" onclick="return false;">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                  </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- <section class="section">
+  <div class="container is-max-desktop">
+      <video id="teaser" width="100%" playsinline controls autoplay loop muted>
+          <source src="./static/videos/teaser.mp4" type="video/mp4" />
+      </video>
+<script>
+  document.getElementById('teaser').play();
+</script>
+  </div>
+</section> -->
+
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img src="./static/images/teaser.png"
+        class="full-width-image"
+        alt="Overview."/>
+      <h2 class="subtitle has-text-centered">
+        <span class="dmethod">WAT3R</span> is a feed-forward framework for reconstructing 3D scenes directly from underwater images, integrating a lightweight neural adaptation module to account for underwater degradation effects and outputting pixel-aligned 3D point maps and camera poses in a single forward pass.
+      </h2>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Reliable feedforward underwater 3D reconstruction remains challenging due to
+            severe light attenuation and backscattering, which degrade visual quality and
+            disrupt feature consistency across views, leading to inaccurate multi-view geometry.
+            To address this issue, we propose <strong>WAT3R</strong>, a feed-forward framework for
+            reconstructing 3D scenes directly from underwater images. By leveraging degradation
+            adaptation as a geometry-constrained process, WAT3R integrates a lightweight
+            neural adaptation module to flexibly account for these underwater imaging effects,
+            thereby improving multi-view reconstruction quality. Implemented in a single
+            forward pass, WAT3R directly and efficiently outputs pixel-aligned 3D point maps
+            and camera poses from underwater videos, allowing a high-quality underwater 3D
+            reconstruction. Experiments conducted on the FLSea, SQUID, and USOD10K
+            datasets show that our method consistently outperforms state-of-the-art approaches
+            on 3D reconstruction tasks, including multi-view/monocular depth estimation and
+            camera pose estimation.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-4">3D Reconstruction</h2>
+    <p>
+      We show the 3D reconstruction results of <span class="dmethod">WAT3R</span> on underwater video sequences, outputting pixel-aligned 3D point maps and camera poses in a single forward pass.<br><br>
+    </p>
+    <div class="tabs-widget">
+      <div class="tabs is-centered is-toggle is-toggle-rounded is-small">
+        <ul class="is-marginless">
+          <li><a>Coral</a></li>
+          <li><a>Shipwrecks</a></li>
+           <li><a>Seabed</a></li>
+        </ul>
+      </div>
+      <div class="tabs-content">
+        <div>
+          <video width="100%" loop playsinline controls autoplay muted>
+            <source src="./static/videos/reconstruction/coral.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div>
+          <video width="100%" loop playsinline controls autoplay muted>
+            <source src="./static/videos/reconstruction/shipwrecks.mp4" type="video/mp4" />
+          </video>
+        </div>
+               <div>
+          <video width="100%" loop playsinline controls autoplay muted>
+            <source src="./static/videos/reconstruction/seabed.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-4">Color Restoration</h2>
+    <p>
+      Here we show the underwater image restoration results of <span class="dmethod">WAT3R</span>. Drag the slider to compare the original underwater frame (left) with the restored output (right). <br><br>
+    </p>
+
+    <div class="tabs-widget">
+      <div class="tabs is-centered is-toggle is-toggle-rounded is-small">
+        <ul class="is-marginless">
+          <li><a>Coral</a></li>
+          <li><a>Turtle</a></li>
+          <li><a>Fish</a></li>
+          <li><a>Seabed</a></li>
+        </ul>
+      </div>
+      <div class="tabs-content">
+        <div>
+          <div class="video-comparison" data-label="Original" data-label2="WAT3R Restored">
+            <video class="video" width=100% loop playsinline muted
+              src="./static/videos/restoration/coral.mp4"></video>
+            <canvas></canvas>
+          </div>
+        </div>
+                <div>
+          <div class="video-comparison" data-label="Original" data-label2="WAT3R Restored">
+            <video class="video" width=100% loop playsinline muted
+              src="./static/videos/restoration/turtle.mp4"></video>
+            <canvas></canvas>
+          </div>
+        </div>
+        <div>
+          <div class="video-comparison" data-label="Original" data-label2="WAT3R Restored">
+            <video class="video" width=100% loop playsinline muted
+              src="./static/videos/restoration/fish.mp4"></video>
+            <canvas></canvas>
+          </div>
+        </div>
+                <div>
+          <div class="video-comparison" data-label="Original" data-label2="WAT3R Restored">
+            <video class="video" width=100% loop playsinline muted
+              src="./static/videos/restoration/seabed.mp4"></video>
+            <canvas></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+</section>
+
+
+
+<!-- <section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-4">In-medium novel view synthesis</h2>
+    <p>
+      Here we display side-by-side videos comparing 3D Gaussian Splatting and <span class="dmethod">SeaSplat</span> in rendering underwater scenes with the medium present. <br><br>
+    </p>
+    <div class="tabs-widget">
+      <div class="tabs is-centered is-toggle is-toggle-rounded is-small">
+        <ul class="is-marginless">
+          <li><a>Curasao</a></li>
+          <li><a>Japanese Gardens</a></li>
+          <li><a>Panama</a></li>
+          <li><a>IUI3</a></li>
+          <li><a>SimFog Garden</a></li>
+          <li><a>SimWater Garden</a></li>
+          <li><a>Salt Pond</a></li>
+        </ul>
+      </div>
+      <div class="tabs-content">
+          <div class="video-comparison" data-label="3DGS" data-label2="SeaSplat with Water">
+            <video class="video" width=100% loop playsinline muted
+              src="./static/videos/nvs_3dgs_seasplat/Curasao.mp4"></video>
+            <canvas></canvas>
+          </div>
+          <div class="video-comparison" data-label="3DGS" data-label2="SeaSplat with Water">
+            <video class="video" width=100% loop playsinline muted
+              src="./static/videos/nvs_3dgs_seasplat/JapaneseGarden.mp4"></video>
+            <canvas></canvas>
+          </div>
+          <div class="video-comparison" data-label="3DGS" data-label2="SeaSplat with Water">
+            <video class="video" width=100% loop playsinline muted
+              src="./static/videos/nvs_3dgs_seasplat/Panama.mp4"></video>
+            <canvas></canvas>
+          </div>
+          <div class="video-comparison" data-label="3DGS" data-label2="SeaSplat with Water">
+            <video class="video" width=100% loop playsinline muted
+              src="./static/videos/nvs_3dgs_seasplat/IUI3.mp4"></video>
+            <canvas></canvas>
+          </div>
+          <div class="video-comparison" data-label="3DGS" data-label2="SeaSplat with Water">
+            <video class="video" width=100% loop playsinline muted
+              src="./static/videos/nvs_3dgs_seasplat/simfog.mp4"></video>
+            <canvas></canvas>
+          </div>
+          <div class="video-comparison" data-label="3DGS" data-label2="SeaSplat with Water">
+            <video class="video" width=100% loop playsinline muted
+              src="./static/videos/nvs_3dgs_seasplat/simwater.mp4"></video>
+            <canvas></canvas>
+          </div>
+          <div class="video-comparison" data-label="3DGS" data-label2="SeaSplat with Water">
+            <video class="video" width=100% loop playsinline muted
+              src="./static/videos/nvs_3dgs_seasplat/saltpond.mp4"></video>
+            <canvas></canvas>
+          </div>
+      </div>
+      <br>
+  </div>
+</section> -->
+
+<!-- <section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@inproceedings{yang2025seasplat,
+  author    = {Yang, Daniel and Leonard, John J. and Girdhar, Yogesh},
+  title     = {SeaSplat: Representing Underwater Scenes with 3D Gaussian Splatting and a Physically Grounded Image Formation Model},
+  booktitle   = {2025 IEEE International Conference on Robotics and Automation (ICRA)},
+  year      = {2025},
+}</code></pre>
+  </div>
+</section> -->
+
+<footer class="footer">
+  <div class="container">
+      <div class="columns is-centered">
+          <div class="column">
+              <div class="content has-text-centered">
+                  <p>
+                      Website template based on the project page for <a href="https://seasplat.github.io/">seasplat</a>.
+                  </p>
+              </div>
+          </div>
+      </div>
+  </div>
+</footer>
+
+</body>
+</html>
