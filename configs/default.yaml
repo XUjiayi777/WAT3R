@@ -1,0 +1,11 @@
+# @package _global_
+
+defaults:
+  - model: pi3.yaml
+  - experiment: train_pi3.yaml
+  - data: synthetic.yaml
+  - general: default.yaml
+  - extras: default.yaml
+  - override hydra/job_logging: custom
+  - override hydra/hydra_logging: default
+  - _self_

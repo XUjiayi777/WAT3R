@@ -1,0 +1,96 @@
+# @package _global_
+
+train_dataset:
+    length: 1000000
+
+    weights:
+        Vkitti: 30000
+        MVS_synth: 30000
+        TarTanAir:  40000
+
+    Vkitti:
+        _target_: datasets.vkitti_dataset.VkittiDataset
+        z_far: 80
+        aug_crop: 16
+        aug_focal: 0.9
+        transform:
+            _partial_: True
+            _target_: datasets.base.transforms.ImgToTensor
+        mode: 'train'
+        apply_water_effects: True
+        data_root:
+
+    MVS_synth:
+        _target_: datasets.mvs_synth_dataset.MVSSynthDataset
+        z_far: 80
+        aug_crop: 16
+        aug_focal: 0.9
+        transform:
+            _partial_: True
+            _target_: datasets.base.transforms.ImgToTensor
+        mode: 'train'
+        apply_water_effects: True
+        data_root:
+
+    TarTanAir:
+        _target_: datasets.tartanair_dataset.TarTanAirDataset
+        z_far: 80
+        aug_crop: 16
+        aug_focal: 0.9
+        transform:
+            _partial_: True
+            _target_: datasets.base.transforms.ImgToTensor
+        mode: 'train'
+        apply_water_effects: True
+        data_root:
+
+train_dataloader:
+    drop_last: True
+    shuffle: True
+
+test_dataset:
+    length: 10000
+    weights:
+        Vkitti: 3000
+        MVS_synth: 3000
+        TarTanAir: 4000
+
+    Vkitti:
+        _target_: datasets.vkitti_dataset.VkittiDataset
+        resolution:
+            - [518, 336]
+        z_far: 80
+        transform:
+            _partial_: True
+            _target_: datasets.base.transforms.ImgToTensor
+        mode: 'test'
+        apply_water_effects: True
+        data_root:
+
+    MVS_synth:
+        _target_: datasets.mvs_synth_dataset.MVSSynthDataset
+        resolution:
+            - [518, 336]
+        z_far: 80
+        transform:
+            _partial_: True
+            _target_: datasets.base.transforms.ImgToTensor
+        mode: 'test'
+        apply_water_effects: True
+        data_root:
+
+    TarTanAir:
+        _target_: datasets.tartanair_dataset.TarTanAirDataset
+        resolution:
+            - [518, 336]
+        z_far: 80
+        transform:
+            _partial_: True
+            _target_: datasets.base.transforms.ImgToTensor
+        mode: 'test'
+        apply_water_effects: True
+        data_root:
+
+test_dataloader:
+    drop_last: False
+    shuffle: False
