@@ -75,6 +75,58 @@ wget -c https://www.vlfeat.org/matconvnet/models/imagenet-vgg-verydeep-19.mat -O
 
 ## 🚀 Inference
 
+### Model Input & Output
+
+WAT3R takes a batch of RGB image sequences and returns a dictionary of PyTorch tensors in a single forward pass.
+
+**Input** — A floating-point tensor of shape `(B, N, 3, H, W)` with values in `[0, 1]`. Each of the `B` sequences contains `N` views of the same scene. Use multiples of 14 for the image height `H` and width `W`. [`load_images_as_tensor`](pi3/utils/basic.py) handles resizing and returns one sequence without the batch dimension. The model normalizes the RGB values internally.
+
+**Output** — [`Pi3.forward`](pi3/models/pi3.py) returns five tensors.
+
+| Key | Shape | Description |
+| --- | --- | --- |
+| `points` | `(B, N, H, W, 3)` | Per-pixel XYZ coordinates in a shared world frame for each sequence, obtained by transforming `local_points` with `camera_poses`. |
+| `local_points` | `(B, N, H, W, 3)` | Per-pixel XYZ coordinates in each camera's frame. The Z channel gives depth. |
+| `camera_poses` | `(B, N, 4, 4)` | Camera-to-world transformation matrices. |
+| `clean_image` | `(B, N, 3, H, W)` | Restored RGB images with values in `[0, 1]`. |
+| `water_params` | `(B, N, 9)` | Three RGB triplets per view, in order of attenuation coefficients, backscatter coefficients and background color. |
+
+### Example Code Snippet
+
+After downloading the checkpoint in step 3, run this example from the repository root. Replace `example/reef.mp4` with an MP4, MOV or image directory.
+
+```python
+import torch
+from pi3.utils.basic import load_images_as_tensor
+from pi3.utils.checkpoint import DEFAULT_CHECKPOINT, load_model
+
+# Load weights/pytorch_model.bin in evaluation mode.
+device = "cuda" if torch.cuda.is_available() else "cpu"
+model = load_model(DEFAULT_CHECKPOINT, device)
+
+# Load consecutive RGB frames as (N, 3, H, W).
+imgs = load_images_as_tensor(
+    "example/reef.mp4", interval=1, num_images=8 if device == "cuda" else 2
+).to(device)
+
+# Add a batch dimension and use mixed precision on CUDA.
+use_bf16 = device == "cuda" and torch.cuda.get_device_capability()[0] >= 8
+dtype = torch.bfloat16 if use_bf16 else torch.float16
+with torch.inference_mode():
+    with torch.autocast("cuda", dtype=dtype, enabled=device == "cuda"):
+        results = model(imgs.unsqueeze(0))
+
+# Read the first sequence.
+points = results["points"][0]                 # (N, H, W, 3)
+depth = results["local_points"][0, ..., 2]    # (N, H, W)
+poses = results["camera_poses"][0]            # (N, 4, 4)
+rgb = results["clean_image"][0]               # (N, 3, H, W)
+water = results["water_params"][0]            # (N, 9)
+print(points.shape, depth.shape, poses.shape, rgb.shape, water.shape)
+```
+
+### Command-line inference and export
+
 Run WAT3R on a video or a folder of images. Use `--interval` to sample every nth frame and `--num_images` to limit the number of frames in a single forward pass.
 
 ```bash
